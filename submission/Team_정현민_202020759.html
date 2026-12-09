@@ -67,6 +67,9 @@ h1 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.22; letter-spacing: -.0
 .example tr.q td { background: var(--blue-wash); border-bottom-color: #d6e3f6; }
 .example tr.q .ans { font-weight: 650; color: var(--blue-ink); }
 .example tr.q .t, .example tr.q .who { color: var(--ink-2); }
+.example.script { margin: 18px 0 22px; }
+.example .kind { width: 1%; white-space: nowrap; text-align: right; font-size: 12.5px; color: var(--ink-3); padding-top: 11px; }
+.example tr.gap td { color: var(--ink-3); font-style: italic; background: var(--panel); }
 .example .note { font-size: 12.5px; color: var(--ink-3); padding: 10px 16px; border-top: 1px solid var(--rule); }
 
 /* document */
@@ -140,6 +143,28 @@ ol.steps li::before { content: counter(s); width: 26px; height: 26px; border-rad
 footer { border-top: 1px solid var(--rule); }
 footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-size: 13.5px; color: var(--ink-3); display: grid; gap: 6px; }
 
+/* listen: 샘플 클립 */
+.reveal { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; cursor: pointer; }
+.reveal input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+.listen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.clip-tab { font: inherit; font-size: 14.5px; line-height: 1.4; text-align: left; padding: 9px 12px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--ground); color: var(--ink); cursor: pointer; }
+.clip-tab span { display: block; font-size: 12.5px; color: var(--ink-3); }
+.clip-tab:hover { border-color: var(--ink-3); }
+.clip-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-wash); color: var(--blue-ink); font-weight: 600; }
+.clip-tab[aria-selected="true"] span { color: var(--blue-ink); font-weight: 400; }
+.example.clip { margin: 12px 0 10px; }
+.clip-desc { margin: 0; padding: 12px 16px 0; font-size: 14.5px; color: var(--ink-2); max-width: none; }
+.clip audio { display: block; width: calc(100% - 32px); margin: 12px 16px; height: 40px; }
+.script-scroll { max-height: 440px; overflow-y: auto; border-top: 1px solid var(--rule); }
+.example .seek { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.example .seek:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.example tr.now td { background: var(--mark); }
+.example tr.q.pending .ans { color: var(--ink-3); font-weight: 400; }
+@media (max-width: 640px) {
+  .listen { grid-template-columns: 1fr 1fr; }
+  .script-scroll { max-height: 380px; }
+}
+
 @media (max-width: 960px) {
   .intro { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; }
   .doc { grid-template-columns: 1fr; gap: 0; }
@@ -151,6 +176,8 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
   dl.def { grid-template-columns: 1fr; gap: 2px; }
   dl.def dd { margin-bottom: 10px; }
   .example .who { display: none; }
+  .example .kind { width: 66px; white-space: normal; overflow-wrap: normal; text-align: left; font-size: 12px; padding-left: 4px; }
+  .example.script td { padding-left: 10px; padding-right: 10px; }
   .example-head { flex-direction: column; gap: 2px; }
   table.data { font-size: 14px; }
   h2 { font-size: 23px; }
@@ -166,7 +193,7 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
   <div class="in">
     <a class="brand" href="#">KBO-Listen</a>
     <nav aria-label="섹션">
-      <a href="#task">과제</a><a href="#pipeline">파이프라인</a><a href="#baseline">베이스라인</a><a href="#data">데이터셋</a>
+      <a href="#task">과제</a><a href="#listen">들어 보기</a><a href="#pipeline">파이프라인</a><a href="#baseline">베이스라인</a><a href="#data">데이터셋</a>
       <a href="#eval">평가</a><a href="#leaderboard">리더보드</a><a href="#rules">규칙</a><a href="#submit">참가 방법</a>
     </nav>
   </div>
@@ -183,10 +210,10 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
       <a class="btn btn-secondary" href="https://github.com/jhm991231/kbo-listen">GitHub: 평가 코드와 베이스라인</a>
     </div>
     <ul class="facts">
-      <li><b>1,300</b> 반 이닝 클립</li>
-      <li><b>35</b>시간 합성 중계</li>
-      <li><b>20,846</b> 질의</li>
-      <li>test exact 최고 <b>73.7%</b></li>
+      <li><b>2,600</b> 반 이닝 클립</li>
+      <li><b>70</b>시간 합성 중계</li>
+      <li><b>42,165</b> 질의</li>
+      <li>test exact 최고 <b>99.5%</b></li>
     </ul>
   </div>
 
@@ -212,15 +239,18 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
     <p>목차</p>
     <ol>
       <li><a href="#task">과제</a></li>
+      <li><a href="#listen">들어 보기</a></li>
       <li><a href="#why">왜 어려운가</a></li>
       <li><a href="#pipeline">파이프라인</a></li>
       <li><a href="#baseline">베이스라인</a></li>
+      <li><a href="#method">제안 방법</a></li>
       <li><a href="#data">데이터셋</a></li>
       <li><a href="#eval">평가</a></li>
       <li><a href="#leaderboard">리더보드</a></li>
       <li><a href="#rules">규칙</a></li>
       <li><a href="#submit">참가 방법</a></li>
-      <li><a href="#limits">한계와 출처</a></li>
+      <li><a href="#limits">한계</a></li>
+      <li><a href="#refs">출처</a></li>
     </ol>
   </aside>
 
@@ -235,6 +265,208 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
     </dl>
   </section>
 
+  <section id="listen">
+    <h2>들어 보기</h2>
+    <p>train 클립 4개입니다. 재생하면 지금 나오는 문장이 강조되고, 질의 시각을 지나면 그 순간의 정답이 나타납니다. 시각을 누르면 그 문장부터 들을 수 있습니다.</p>
+    <label class="reveal"><input type="checkbox" id="reveal-all"> 정답 미리 보기</label>
+    <div class="listen" role="tablist" aria-label="샘플 클립">
+    <button type="button" role="tab" class="clip-tab" id="tab-easy" aria-controls="clip-easy" aria-selected="true"><span>Easy</span>판정을 모두 말해 주는 중계</button>
+    <button type="button" role="tab" class="clip-tab" id="tab-hard" aria-controls="clip-hard" aria-selected="false"><span>Hard</span>판정 생략과 묘사</button>
+    <button type="button" role="tab" class="clip-tab" id="tab-excite" aria-controls="clip-excite" aria-selected="false"><span>흥분</span>홈런 장면</button>
+    <button type="button" role="tab" class="clip-tab" id="tab-rare" aria-controls="clip-rare" aria-selected="false"><span>드문 이벤트</span>피치클락 위반</button>
+    </div>
+    <figure class="example script clip" id="clip-easy" role="tabpanel" aria-labelledby="tab-easy">
+      <div class="example-head"><strong>Easy · 판정을 모두 말해 주는 중계</strong><span>train 20230726LTOB02023_01T · 83초</span></div>
+      <p class="clip-desc">투구마다 판정을 말하고 가끔 카운트를 정리해 줍니다. 2스트라이크 뒤 파울이 네 번 이어지는데, 이때는 카운트가 그대로입니다.</p>
+      <audio controls preload="none" src="https://huggingface.co/datasets/hyeonmin1/kbo-listen/resolve/853ac5e023841dd752e6491d8f644f8e7d9b2abe/train/audio/20230726LTOB02023_01T.wav"></audio>
+      <div class="script-scroll"><table>
+        <tr data-t="0.500"><td class="t"><button type="button" class="seek" aria-label="0.5초부터 듣기">0.5초</button></td><td class="who">캐스터</td><td>1회초, 롯데 공격입니다. 스코어 롯데 0 대 두산 0.</td><td class="kind"></td></tr>
+        <tr data-t="6.810"><td class="t"><button type="button" class="seek" aria-label="6.8초부터 듣기">6.8초</button></td><td class="who">캐스터</td><td>마운드에는 곽빈.</td><td class="kind"></td></tr>
+        <tr data-t="9.998"><td class="t"><button type="button" class="seek" aria-label="10.0초부터 듣기">10.0초</button></td><td class="who">캐스터</td><td>노아웃, 타석에는 윤동희.</td><td class="kind"></td></tr>
+        <tr data-t="13.898"><td class="t"><button type="button" class="seek" aria-label="13.9초부터 듣기">13.9초</button></td><td class="who">캐스터</td><td>평범한 타구, 아웃.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="17.052"><td class="t">17.1초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 1아웃">0볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="17.152"><td class="t"><button type="button" class="seek" aria-label="17.2초부터 듣기">17.2초</button></td><td class="who">해설</td><td>노림수가 빗나갔네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="19.067"><td class="t"><button type="button" class="seek" aria-label="19.1초부터 듣기">19.1초</button></td><td class="who">캐스터</td><td>원아웃, 타석에는 구드럼.</td><td class="kind"></td></tr>
+        <tr data-t="22.452"><td class="t"><button type="button" class="seek" aria-label="22.5초부터 듣기">22.5초</button></td><td class="who">캐스터</td><td>루킹 스트라이크.</td><td class="kind">판정</td></tr>
+        <tr data-t="25.101"><td class="t"><button type="button" class="seek" aria-label="25.1초부터 듣기">25.1초</button></td><td class="who">캐스터</td><td>노볼 원 스트라이크입니다.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="28.086"><td class="t">28.1초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 1아웃">0볼 1스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="28.186"><td class="t"><button type="button" class="seek" aria-label="28.2초부터 듣기">28.2초</button></td><td class="who">해설</td><td>포수 리드가 좋네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="29.989"><td class="t"><button type="button" class="seek" aria-label="30.0초부터 듣기">30.0초</button></td><td class="who">캐스터</td><td>일단 파울이 됩니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="32.852"><td class="t">32.9초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 1아웃">0볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="32.952"><td class="t"><button type="button" class="seek" aria-label="33.0초부터 듣기">33.0초</button></td><td class="who">캐스터</td><td>이번에도 파울.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="34.795"><td class="t">34.8초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 1아웃">0볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="34.895"><td class="t"><button type="button" class="seek" aria-label="34.9초부터 듣기">34.9초</button></td><td class="who">캐스터</td><td>일단 파울이 됩니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="37.800"><td class="t">37.8초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 1아웃">0볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="37.900"><td class="t"><button type="button" class="seek" aria-label="37.9초부터 듣기">37.9초</button></td><td class="who">캐스터</td><td>자, 또 커트해냅니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="40.136"><td class="t"><button type="button" class="seek" aria-label="40.1초부터 듣기">40.1초</button></td><td class="who">캐스터</td><td>노볼 투 스트라이크.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="43.039"><td class="t">43.0초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 1아웃">0볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="43.139"><td class="t"><button type="button" class="seek" aria-label="43.1초부터 듣기">43.1초</button></td><td class="who">캐스터</td><td>체인지업, 볼이고요.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="45.635"><td class="t">45.6초</td><td class="who">질의</td><td class="ans" data-ans="1볼 2스트라이크 1아웃">1볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="45.735"><td class="t"><button type="button" class="seek" aria-label="45.7초부터 듣기">45.7초</button></td><td class="who">캐스터</td><td>높은 공, 볼.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="49.061"><td class="t">49.1초</td><td class="who">질의</td><td class="ans" data-ans="2볼 2스트라이크 1아웃">2볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="49.161"><td class="t"><button type="button" class="seek" aria-label="49.2초부터 듣기">49.2초</button></td><td class="who">캐스터</td><td>자, 파울이 됐고요.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="51.738"><td class="t">51.7초</td><td class="who">질의</td><td class="ans" data-ans="2볼 2스트라이크 1아웃">2볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="51.838"><td class="t"><button type="button" class="seek" aria-label="51.8초부터 듣기">51.8초</button></td><td class="who">캐스터</td><td>일단 빠집니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="53.757"><td class="t">53.8초</td><td class="who">질의</td><td class="ans" data-ans="3볼 2스트라이크 1아웃">3볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="53.857"><td class="t"><button type="button" class="seek" aria-label="53.9초부터 듣기">53.9초</button></td><td class="who">해설</td><td>유인하려는 공이었는데 속지 않았네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="57.957"><td class="t"><button type="button" class="seek" aria-label="58.0초부터 듣기">58.0초</button></td><td class="who">캐스터</td><td>바깥쪽 공에 헛스윙, 삼진입니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="61.448"><td class="t">61.4초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 2아웃">0볼 0스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="61.548"><td class="t"><button type="button" class="seek" aria-label="61.5초부터 듣기">61.5초</button></td><td class="who">해설</td><td>경기가 정말 재밌게 흘러가네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="64.276"><td class="t"><button type="button" class="seek" aria-label="64.3초부터 듣기">64.3초</button></td><td class="who">캐스터</td><td>투아웃, 타석에는 안치홍.</td><td class="kind"></td></tr>
+        <tr data-t="68.139"><td class="t"><button type="button" class="seek" aria-label="68.1초부터 듣기">68.1초</button></td><td class="who">캐스터</td><td>먹혔고 파울입니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="70.163"><td class="t">70.2초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 2아웃">0볼 1스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="70.263"><td class="t"><button type="button" class="seek" aria-label="70.3초부터 듣기">70.3초</button></td><td class="who">캐스터</td><td>볼.</td><td class="kind">판정</td></tr>
+        <tr data-t="71.954"><td class="t"><button type="button" class="seek" aria-label="72.0초부터 듣기">72.0초</button></td><td class="who">캐스터</td><td>볼카운트 원앤원.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="73.914"><td class="t">73.9초</td><td class="who">질의</td><td class="ans" data-ans="1볼 1스트라이크 2아웃">1볼 1스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="74.014"><td class="t"><button type="button" class="seek" aria-label="74.0초부터 듣기">74.0초</button></td><td class="who">캐스터</td><td>뜬공, 잡았습니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="76.295"><td class="t"><button type="button" class="seek" aria-label="76.3초부터 듣기">76.3초</button></td><td class="who">해설</td><td>투수가 원하는 대로 유도했습니다.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="79.276"><td class="t"><button type="button" class="seek" aria-label="79.3초부터 듣기">79.3초</button></td><td class="who">캐스터</td><td>쓰리아웃, 공수 교대합니다.</td><td class="kind">이닝 종료</td></tr>
+        <tr class="q" data-t="82.904"><td class="t">82.9초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 3아웃">0볼 0스트라이크 3아웃</td><td class="kind"></td></tr>
+      </table></div>
+      <figcaption class="note">목소리: caster_m35_nasal_vx (캐스터), analyst_vx_a50_s2 (해설)</figcaption>
+    </figure>
+    <figure class="example script clip" id="clip-hard" role="tabpanel" aria-labelledby="tab-hard">
+      <div class="example-head"><strong>Hard · 판정 생략과 묘사</strong><span>train 20240602SKWO02024_08T · 78초</span></div>
+      <p class="clip-desc"><q>몸쪽 꽉 찼습니다</q>처럼 판정 단어 없이 위치로만 전하고, 판정을 건너뛴 투구는 뒤의 카운트 언급으로 알려 줍니다. 판정 단어가 들어간 방해 해설도 있습니다.</p>
+      <audio controls preload="none" src="https://huggingface.co/datasets/hyeonmin1/kbo-listen/resolve/853ac5e023841dd752e6491d8f644f8e7d9b2abe/train/audio/20240602SKWO02024_08T.wav"></audio>
+      <div class="script-scroll"><table>
+        <tr data-t="0.500"><td class="t"><button type="button" class="seek" aria-label="0.5초부터 듣기">0.5초</button></td><td class="who">캐스터</td><td>8회초, SSG 공격입니다. 스코어 SSG 6 대 키움 2.</td><td class="kind"></td></tr>
+        <tr data-t="5.558"><td class="t"><button type="button" class="seek" aria-label="5.6초부터 듣기">5.6초</button></td><td class="who">캐스터</td><td>마운드에는 김성민.</td><td class="kind"></td></tr>
+        <tr data-t="7.833"><td class="t"><button type="button" class="seek" aria-label="7.8초부터 듣기">7.8초</button></td><td class="who">캐스터</td><td>노아웃, 타석에는 김민식.</td><td class="kind"></td></tr>
+        <tr data-t="10.604"><td class="t"><button type="button" class="seek" aria-label="10.6초부터 듣기">10.6초</button></td><td class="who">캐스터</td><td>바깥쪽 들어왔고요.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr class="q" data-t="12.510"><td class="t">12.5초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 0아웃">0볼 1스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="12.610"><td class="t"><button type="button" class="seek" aria-label="12.6초부터 듣기">12.6초</button></td><td class="who">캐스터</td><td>낮게 흘러갑니다, 볼!</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="14.259"><td class="t">14.3초</td><td class="who">질의</td><td class="ans" data-ans="1볼 1스트라이크 0아웃">1볼 1스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="14.359"><td class="t"><button type="button" class="seek" aria-label="14.4초부터 듣기">14.4초</button></td><td class="who">해설</td><td>그렇죠.</td><td class="kind">맞장구</td></tr>
+        <tr data-t="15.325"><td class="t"><button type="button" class="seek" aria-label="15.3초부터 듣기">15.3초</button></td><td class="who">캐스터</td><td>135킬로 투심, 몸쪽 꽉 찼습니다.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr class="q" data-t="18.138"><td class="t">18.1초</td><td class="who">질의</td><td class="ans" data-ans="1볼 2스트라이크 0아웃">1볼 2스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="18.238"><td class="t"><button type="button" class="seek" aria-label="18.2초부터 듣기">18.2초</button></td><td class="who">해설</td><td>예, 맞습니다.</td><td class="kind">맞장구</td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>4구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr data-t="20.003"><td class="t"><button type="button" class="seek" aria-label="20.0초부터 듣기">20.0초</button></td><td class="who">캐스터</td><td>자, 122킬로 커브, 높은 공 골라냅니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="23.379"><td class="t"><button type="button" class="seek" aria-label="23.4초부터 듣기">23.4초</button></td><td class="who">캐스터</td><td>볼카운트 풀카운트.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="25.281"><td class="t">25.3초</td><td class="who">질의</td><td class="ans" data-ans="3볼 2스트라이크 0아웃">3볼 2스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="25.381"><td class="t"><button type="button" class="seek" aria-label="25.4초부터 듣기">25.4초</button></td><td class="who">해설</td><td>손대기 어려운 코스였어요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="27.603"><td class="t"><button type="button" class="seek" aria-label="27.6초부터 듣기">27.6초</button></td><td class="who">캐스터</td><td>볼넷으로 걸어 나갑니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="29.362"><td class="t">29.4초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 0아웃">0볼 0스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="29.462"><td class="t"><button type="button" class="seek" aria-label="29.5초부터 듣기">29.5초</button></td><td class="who">해설</td><td>흐름을 타야 하는 상황이거든요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="31.997"><td class="t"><button type="button" class="seek" aria-label="32.0초부터 듣기">32.0초</button></td><td class="who">캐스터</td><td>노아웃, 타석에는 최경모.</td><td class="kind"></td></tr>
+        <tr data-t="34.564"><td class="t"><button type="button" class="seek" aria-label="34.6초부터 듣기">34.6초</button></td><td class="who">캐스터</td><td>번트 시도했는데 파울입니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="37.198"><td class="t"><button type="button" class="seek" aria-label="37.2초부터 듣기">37.2초</button></td><td class="who">캐스터</td><td>노볼 원 스트라이크입니다.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="39.240"><td class="t">39.2초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 0아웃">0볼 1스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="39.340"><td class="t"><button type="button" class="seek" aria-label="39.3초부터 듣기">39.3초</button></td><td class="who">해설</td><td>초구 스트라이크를 잡으면 투수가 훨씬 편하게 경기를 운영하죠.</td><td class="kind">방해 해설</td></tr>
+        <tr data-t="43.480"><td class="t"><button type="button" class="seek" aria-label="43.5초부터 듣기">43.5초</button></td><td class="who">캐스터</td><td>땅볼! 그대로 병살타로 물러납니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="46.421"><td class="t">46.4초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 2아웃">0볼 0스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="46.521"><td class="t"><button type="button" class="seek" aria-label="46.5초부터 듣기">46.5초</button></td><td class="who">해설</td><td>네.</td><td class="kind">맞장구</td></tr>
+        <tr data-t="48.048"><td class="t"><button type="button" class="seek" aria-label="48.0초부터 듣기">48.0초</button></td><td class="who">캐스터</td><td>투아웃, 타석에는 최지훈.</td><td class="kind"></td></tr>
+        <tr data-t="50.555"><td class="t"><button type="button" class="seek" aria-label="50.6초부터 듣기">50.6초</button></td><td class="who">캐스터</td><td>몸쪽 꽉 찼습니다.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr class="q" data-t="52.579"><td class="t">52.6초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 2아웃">0볼 1스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="52.679"><td class="t"><button type="button" class="seek" aria-label="52.7초부터 듣기">52.7초</button></td><td class="who">해설</td><td>예, 맞습니다.</td><td class="kind">맞장구</td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>2구~4구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr data-t="54.151"><td class="t"><button type="button" class="seek" aria-label="54.2초부터 듣기">54.2초</button></td><td class="who">캐스터</td><td>방망이 맞았는데 파울입니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="56.504"><td class="t"><button type="button" class="seek" aria-label="56.5초부터 듣기">56.5초</button></td><td class="who">캐스터</td><td>볼카운트 투볼 투 스트라이크.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="58.725"><td class="t">58.7초</td><td class="who">질의</td><td class="ans" data-ans="2볼 2스트라이크 2아웃">2볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="58.825"><td class="t"><button type="button" class="seek" aria-label="58.8초부터 듣기">58.8초</button></td><td class="who">해설</td><td>팽팽한 긴장감이 느껴지네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="61.392"><td class="t"><button type="button" class="seek" aria-label="61.4초부터 듣기">61.4초</button></td><td class="who">캐스터</td><td>조금 높았습니다.</td><td class="kind">묘사 = 볼</td></tr>
+        <tr data-t="63.284"><td class="t"><button type="button" class="seek" aria-label="63.3초부터 듣기">63.3초</button></td><td class="who">캐스터</td><td>풀카운트.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="64.370"><td class="t">64.4초</td><td class="who">질의</td><td class="ans" data-ans="3볼 2스트라이크 2아웃">3볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="64.470"><td class="t"><button type="button" class="seek" aria-label="64.5초부터 듣기">64.5초</button></td><td class="who">캐스터</td><td>방망이 끝에 맞았습니다, 파울.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="67.070"><td class="t">67.1초</td><td class="who">질의</td><td class="ans" data-ans="3볼 2스트라이크 2아웃">3볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="67.170"><td class="t"><button type="button" class="seek" aria-label="67.2초부터 듣기">67.2초</button></td><td class="who">해설</td><td>감독들의 수 싸움이 대단하네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="69.910"><td class="t"><button type="button" class="seek" aria-label="69.9초부터 듣기">69.9초</button></td><td class="who">캐스터</td><td>122킬로 커브, 빗맞았습니다. 파울!</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="73.339"><td class="t">73.3초</td><td class="who">질의</td><td class="ans" data-ans="3볼 2스트라이크 2아웃">3볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="73.439"><td class="t"><button type="button" class="seek" aria-label="73.4초부터 듣기">73.4초</button></td><td class="who">캐스터</td><td>헛스윙 삼진!</td><td class="kind">판정</td></tr>
+        <tr data-t="74.916"><td class="t"><button type="button" class="seek" aria-label="74.9초부터 듣기">74.9초</button></td><td class="who">캐스터</td><td>쓰리아웃, 공수 교대합니다.</td><td class="kind">이닝 종료</td></tr>
+        <tr class="q" data-t="77.957"><td class="t">78.0초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 3아웃">0볼 0스트라이크 3아웃</td><td class="kind"></td></tr>
+      </table></div>
+      <figcaption class="note">목소리: caster_m35_nasal_mg (캐스터), analyst_vx_a50_s1 (해설)</figcaption>
+    </figure>
+    <figure class="example script clip" id="clip-excite" role="tabpanel" aria-labelledby="tab-excite">
+      <div class="example-head"><strong>흥분 · 홈런 장면</strong><span>train 20240811NCLG02024_04B · 61초</span></div>
+      <p class="clip-desc">홈런, 장타, 경기 막판 접전은 흥분한 말투로 읽습니다. 해설위원도 함께 소리를 높입니다.</p>
+      <audio controls preload="none" src="https://huggingface.co/datasets/hyeonmin1/kbo-listen/resolve/853ac5e023841dd752e6491d8f644f8e7d9b2abe/train/audio/20240811NCLG02024_04B.wav"></audio>
+      <div class="script-scroll"><table>
+        <tr data-t="0.500"><td class="t"><button type="button" class="seek" aria-label="0.5초부터 듣기">0.5초</button></td><td class="who">캐스터</td><td>4회말, LG 공격입니다. 스코어 NC 0 대 LG 0.</td><td class="kind"></td></tr>
+        <tr data-t="5.841"><td class="t"><button type="button" class="seek" aria-label="5.8초부터 듣기">5.8초</button></td><td class="who">캐스터</td><td>마운드에는 신민혁.</td><td class="kind"></td></tr>
+        <tr data-t="8.147"><td class="t"><button type="button" class="seek" aria-label="8.1초부터 듣기">8.1초</button></td><td class="who">캐스터</td><td>노아웃, 타석에는 신민재.</td><td class="kind"></td></tr>
+        <tr data-t="11.833"><td class="t"><button type="button" class="seek" aria-label="11.8초부터 듣기">11.8초</button></td><td class="who">캐스터</td><td>자, 뜬공, 잡아냅니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="15.129"><td class="t">15.1초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 1아웃">0볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="15.229"><td class="t"><button type="button" class="seek" aria-label="15.2초부터 듣기">15.2초</button></td><td class="who">해설</td><td>투수가 맞혀 잡는 피칭을 하네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="18.007"><td class="t"><button type="button" class="seek" aria-label="18.0초부터 듣기">18.0초</button></td><td class="who">캐스터</td><td>원아웃, 타석에는 오스틴.</td><td class="kind"></td></tr>
+        <tr data-t="20.526"><td class="t"><button type="button" class="seek" aria-label="20.5초부터 듣기">20.5초</button></td><td class="who">캐스터</td><td>볼.</td><td class="kind">판정</td></tr>
+        <tr data-t="22.562"><td class="t"><button type="button" class="seek" aria-label="22.6초부터 듣기">22.6초</button></td><td class="who">캐스터</td><td>원볼.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="24.035"><td class="t">24.0초</td><td class="who">질의</td><td class="ans" data-ans="1볼 0스트라이크 1아웃">1볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="24.135"><td class="t"><button type="button" class="seek" aria-label="24.1초부터 듣기">24.1초</button></td><td class="who">캐스터</td><td>큰 타구! 넘어갑니다! 홈런!</td><td class="kind">판정 · 흥분</td></tr>
+        <tr class="q" data-t="27.386"><td class="t">27.4초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 1아웃">0볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="27.486"><td class="t"><button type="button" class="seek" aria-label="27.5초부터 듣기">27.5초</button></td><td class="who">해설</td><td>힘으로 이겨냈습니다!</td><td class="kind">코멘트 · 흥분</td></tr>
+        <tr data-t="29.258"><td class="t"><button type="button" class="seek" aria-label="29.3초부터 듣기">29.3초</button></td><td class="who">캐스터</td><td>원아웃, 타석에는 문보경.</td><td class="kind"></td></tr>
+        <tr data-t="31.281"><td class="t"><button type="button" class="seek" aria-label="31.3초부터 듣기">31.3초</button></td><td class="who">캐스터</td><td>초구 커터, 골라냅니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="33.850"><td class="t">33.9초</td><td class="who">질의</td><td class="ans" data-ans="1볼 0스트라이크 1아웃">1볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="33.950"><td class="t"><button type="button" class="seek" aria-label="34.0초부터 듣기">34.0초</button></td><td class="who">캐스터</td><td>자, 뜬공, 잡아냅니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="37.048"><td class="t">37.0초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 2아웃">0볼 0스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="37.148"><td class="t"><button type="button" class="seek" aria-label="37.1초부터 듣기">37.1초</button></td><td class="who">캐스터</td><td>투아웃, 타석에는 오지환.</td><td class="kind"></td></tr>
+        <tr data-t="40.363"><td class="t"><button type="button" class="seek" aria-label="40.4초부터 듣기">40.4초</button></td><td class="who">캐스터</td><td>바깥쪽 빠집니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="42.378"><td class="t">42.4초</td><td class="who">질의</td><td class="ans" data-ans="1볼 0스트라이크 2아웃">1볼 0스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="42.478"><td class="t"><button type="button" class="seek" aria-label="42.5초부터 듣기">42.5초</button></td><td class="who">캐스터</td><td>파울이고요.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="44.405"><td class="t">44.4초</td><td class="who">질의</td><td class="ans" data-ans="1볼 1스트라이크 2아웃">1볼 1스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="44.505"><td class="t"><button type="button" class="seek" aria-label="44.5초부터 듣기">44.5초</button></td><td class="who">캐스터</td><td>루킹 스트라이크.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="46.368"><td class="t">46.4초</td><td class="who">질의</td><td class="ans" data-ans="1볼 2스트라이크 2아웃">1볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="46.468"><td class="t"><button type="button" class="seek" aria-label="46.5초부터 듣기">46.5초</button></td><td class="who">해설</td><td>구위가 좋습니다.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="48.386"><td class="t"><button type="button" class="seek" aria-label="48.4초부터 듣기">48.4초</button></td><td class="who">캐스터</td><td>낮게 빠집니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="50.504"><td class="t"><button type="button" class="seek" aria-label="50.5초부터 듣기">50.5초</button></td><td class="who">캐스터</td><td>투앤투입니다.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="52.024"><td class="t">52.0초</td><td class="who">질의</td><td class="ans" data-ans="2볼 2스트라이크 2아웃">2볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="52.124"><td class="t"><button type="button" class="seek" aria-label="52.1초부터 듣기">52.1초</button></td><td class="who">캐스터</td><td>체인지업, 땅볼이고요, 잡아서 처리합니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="55.805"><td class="t"><button type="button" class="seek" aria-label="55.8초부터 듣기">55.8초</button></td><td class="who">해설</td><td>그렇죠.</td><td class="kind">맞장구</td></tr>
+        <tr data-t="57.121"><td class="t"><button type="button" class="seek" aria-label="57.1초부터 듣기">57.1초</button></td><td class="who">캐스터</td><td>쓰리아웃, 공수 교대합니다.</td><td class="kind">이닝 종료</td></tr>
+        <tr class="q" data-t="61.066"><td class="t">61.1초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 3아웃">0볼 0스트라이크 3아웃</td><td class="kind"></td></tr>
+      </table></div>
+      <figcaption class="note">목소리: caster_vx_m33_s2 (캐스터), analyst_m45_gruff_vx (해설)</figcaption>
+    </figure>
+    <figure class="example script clip" id="clip-rare" role="tabpanel" aria-labelledby="tab-rare">
+      <div class="example-head"><strong>드문 이벤트 · 피치클락 위반</strong><span>train 20250929LGHH02025_06T · 70초</span></div>
+      <p class="clip-desc">두 투구를 판정 없이 <q>노볼 투 스트라이크</q>로만 전한 뒤, 투구 없이 피치클락 위반으로 볼이 하나 주어집니다.</p>
+      <audio controls preload="none" src="https://huggingface.co/datasets/hyeonmin1/kbo-listen/resolve/853ac5e023841dd752e6491d8f644f8e7d9b2abe/train/audio/20250929LGHH02025_06T.wav"></audio>
+      <div class="script-scroll"><table>
+        <tr data-t="0.500"><td class="t"><button type="button" class="seek" aria-label="0.5초부터 듣기">0.5초</button></td><td class="who">캐스터</td><td>6회초, LG 공격입니다. 스코어 LG 1 대 한화 3.</td><td class="kind"></td></tr>
+        <tr data-t="6.452"><td class="t"><button type="button" class="seek" aria-label="6.5초부터 듣기">6.5초</button></td><td class="who">캐스터</td><td>마운드에는 김범수.</td><td class="kind"></td></tr>
+        <tr data-t="8.380"><td class="t"><button type="button" class="seek" aria-label="8.4초부터 듣기">8.4초</button></td><td class="who">캐스터</td><td>노아웃, 타석에는 홍창기.</td><td class="kind"></td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>초구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr data-t="12.132"><td class="t"><button type="button" class="seek" aria-label="12.1초부터 듣기">12.1초</button></td><td class="who">캐스터</td><td>바깥쪽 꽉 찬 공.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr data-t="14.501"><td class="t"><button type="button" class="seek" aria-label="14.5초부터 듣기">14.5초</button></td><td class="who">캐스터</td><td>볼카운트 노볼 투 스트라이크.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="18.247"><td class="t">18.2초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 0아웃">0볼 2스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="18.347"><td class="t"><button type="button" class="seek" aria-label="18.3초부터 듣기">18.3초</button></td><td class="who">캐스터</td><td>방망이에 맞았지만, 파울입니다.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="22.136"><td class="t">22.1초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 0아웃">0볼 2스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr data-t="22.236"><td class="t"><button type="button" class="seek" aria-label="22.2초부터 듣기">22.2초</button></td><td class="who">해설</td><td>긴장감이 대단한데요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="24.296"><td class="t"><button type="button" class="seek" aria-label="24.3초부터 듣기">24.3초</button></td><td class="who">캐스터</td><td>4구째 커브, 그대로 삼진!</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="27.633"><td class="t">27.6초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 1아웃">0볼 0스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="27.733"><td class="t"><button type="button" class="seek" aria-label="27.7초부터 듣기">27.7초</button></td><td class="who">캐스터</td><td>원아웃, 타석에는 신민재.</td><td class="kind"></td></tr>
+        <tr data-t="31.129"><td class="t"><button type="button" class="seek" aria-label="31.1초부터 듣기">31.1초</button></td><td class="who">캐스터</td><td>초구 슬라이더, 그대로 꽂힙니다.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr class="q" data-t="33.759"><td class="t">33.8초</td><td class="who">질의</td><td class="ans" data-ans="0볼 1스트라이크 1아웃">0볼 1스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="33.859"><td class="t"><button type="button" class="seek" aria-label="33.9초부터 듣기">33.9초</button></td><td class="who">캐스터</td><td>살짝 밀렸습니다, 파울.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="36.392"><td class="t">36.4초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 1아웃">0볼 2스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr data-t="36.492"><td class="t"><button type="button" class="seek" aria-label="36.5초부터 듣기">36.5초</button></td><td class="who">캐스터</td><td>자, 3구, 평범한 타구, 아웃.</td><td class="kind">판정</td></tr>
+        <tr class="q" data-t="40.900"><td class="t">40.9초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 2아웃">0볼 0스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="41.000"><td class="t"><button type="button" class="seek" aria-label="41.0초부터 듣기">41.0초</button></td><td class="who">해설</td><td>정타가 아니었네요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="42.539"><td class="t"><button type="button" class="seek" aria-label="42.5초부터 듣기">42.5초</button></td><td class="who">캐스터</td><td>투아웃, 타석에는 오스틴.</td><td class="kind"></td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>초구~2구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr data-t="45.441"><td class="t"><button type="button" class="seek" aria-label="45.4초부터 듣기">45.4초</button></td><td class="who">캐스터</td><td>노볼 투 스트라이크입니다.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="48.033"><td class="t">48.0초</td><td class="who">질의</td><td class="ans" data-ans="0볼 2스트라이크 2아웃">0볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="48.133"><td class="t"><button type="button" class="seek" aria-label="48.1초부터 듣기">48.1초</button></td><td class="who">캐스터</td><td>자, 피치클락 위반, 볼이 하나 주어집니다.</td><td class="kind">피치클락</td></tr>
+        <tr data-t="52.216"><td class="t"><button type="button" class="seek" aria-label="52.2초부터 듣기">52.2초</button></td><td class="who">캐스터</td><td>원앤투.</td><td class="kind">재언급</td></tr>
+        <tr class="q" data-t="54.399"><td class="t">54.4초</td><td class="who">질의</td><td class="ans" data-ans="1볼 2스트라이크 2아웃">1볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="54.499"><td class="t"><button type="button" class="seek" aria-label="54.5초부터 듣기">54.5초</button></td><td class="who">해설</td><td>그렇죠.</td><td class="kind">맞장구</td></tr>
+        <tr data-t="56.152"><td class="t"><button type="button" class="seek" aria-label="56.2초부터 듣기">56.2초</button></td><td class="who">캐스터</td><td>높았고요.</td><td class="kind">묘사 = 볼</td></tr>
+        <tr class="q" data-t="57.504"><td class="t">57.5초</td><td class="who">질의</td><td class="ans" data-ans="2볼 2스트라이크 2아웃">2볼 2스트라이크 2아웃</td><td class="kind"></td></tr>
+        <tr data-t="57.604"><td class="t"><button type="button" class="seek" aria-label="57.6초부터 듣기">57.6초</button></td><td class="who">해설</td><td>실투가 나왔어요.</td><td class="kind">코멘트</td></tr>
+        <tr data-t="59.067"><td class="t"><button type="button" class="seek" aria-label="59.1초부터 듣기">59.1초</button></td><td class="who">캐스터</td><td>땅볼 타구, 가볍게 잡아서 처리합니다.</td><td class="kind">판정</td></tr>
+        <tr data-t="62.352"><td class="t"><button type="button" class="seek" aria-label="62.4초부터 듣기">62.4초</button></td><td class="who">해설</td><td>초구 스트라이크를 못 잡으면 투수가 계속 끌려다니게 되거든요.</td><td class="kind">방해 해설</td></tr>
+        <tr data-t="66.312"><td class="t"><button type="button" class="seek" aria-label="66.3초부터 듣기">66.3초</button></td><td class="who">캐스터</td><td>쓰리아웃, 공수 교대합니다.</td><td class="kind">이닝 종료</td></tr>
+        <tr class="q" data-t="69.757"><td class="t">69.8초</td><td class="who">질의</td><td class="ans" data-ans="0볼 0스트라이크 3아웃">0볼 0스트라이크 3아웃</td><td class="kind"></td></tr>
+      </table></div>
+      <figcaption class="note">목소리: caster_m50_veteran_vx (캐스터), analyst_m60_elder_vx (해설)</figcaption>
+    </figure>
+    <p class="muted">음성은 Hugging Face 데이터셋에서 바로 재생합니다. 대본과 정답은 train에 공개된 그대로이고, 판정이 생략된 줄과 오른쪽 종류 표시만 설명을 위해 붙였습니다.</p>
+  </section>
+
   <section id="why">
     <h2>왜 어려운가</h2>
     <ul class="hard-list">
@@ -242,23 +474,86 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
       <li><strong>판정 단어 없이 묘사합니다</strong><span><q>바깥으로 흘러 나갑니다</q>는 볼, <q>배트가 허공을 가릅니다</q>는 헛스윙, <q>뒤로 걷어냅니다</q>는 파울입니다. 키워드를 찾는 방식으로는 놓칩니다.</span></li>
       <li><strong>해설이 헷갈리게 합니다</strong><span><q>풀카운트까지 가면 투수도 부담이 크죠</q>에는 판정 단어가 들리지만, 지금 카운트 얘기가 아닙니다.</span></li>
     </ul>
-    <div class="key"><p>베이스라인에서 받아쓰기 오류율(CER)을 12.5%에서 3.8%로 줄여도 Hard 트랙 점수는 3.4점만 오릅니다. 이 챌린지의 병목은 듣기가 아니라 이해입니다.</p></div>
+    <div class="key"><p>베이스라인 ASR 두 개 모두 받아쓰기 오류율(CER)이 5% 안팎인데, test Hard 트랙 점수는 69~72%에 머뭅니다. 이 챌린지의 병목은 듣기가 아니라 이해입니다.</p></div>
   </section>
 
   <section id="pipeline">
     <h2>파이프라인</h2>
     <ol class="pipeline" aria-label="데이터 생성 순서">
-      <li>KBO 투구 기록</li><li>B-S-O 정답</li><li>중계 대본</li><li>LLM 의역 (Hard)</li><li>TTS 합성</li><li>질의 시각</li>
+      <li>KBO 투구 기록</li><li>이벤트·정답</li><li>대사 템플릿</li><li>대본 (Easy · Hard)</li><li>LLM 의역 (Hard)</li><li>TTS 합성</li><li>질의 배치</li>
     </ol>
-    <p>실제 중계 음성은 저작권 때문에 배포할 수 없어서, 실제 경기 기록을 바탕으로 중계를 합성했습니다.</p>
-    <ol>
-      <li><strong>정답</strong>: KBO 투구 단위 기록(<a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">slothman3878/kbo_playbyplay</a>, CC BY 4.0)으로 투구마다 B-S-O를 계산</li>
-      <li><strong>대본</strong>: 실제 중계 말투를 참고한 템플릿으로 캐스터·해설위원 대본 생성</li>
-      <li><strong>의역 (Hard)</strong>: Qwen3-32B가 다시 쓰고, Gemma 3 27B가 원문을 모른 채 판정을 분류해 원래 판정과 같을 때만 채택</li>
-      <li><strong>음성</strong>: Qwen3-TTS로 설계한 가상의 캐스터 3명, 해설위원 2명 목소리로 합성. 실존 인물의 목소리는 쓰지 않았습니다.</li>
-    </ol>
-    <p>의역 품질은 사람이 직접 확인했습니다. 원문과 정답을 모른 채 의역 100문장을 판정했을 때 판정 문장의 <strong>97.3%</strong>(73/75)가 원래 판정과 일치했고, 13%는 표현이 어색했습니다.</p>
+    <p>실제 중계 음성은 방송사 저작물이라 배포할 수 없습니다. 그래서 실제 경기 기록으로 중계를 합성했습니다. 합성하면 정답, 발화 시각, 판정을 생략했는지까지 처음부터 정확히 알 수 있습니다.</p>
 
+    <h3>1. 경기 기록에서 이벤트와 정답</h3>
+    <p>KBO 2023~2026 정규시즌 투구 단위 기록(<a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">slothman3878/kbo_playbyplay</a>, CC BY 4.0)을 반 이닝씩 자르고, 투구·타석 결과·투구 없는 이벤트(피치클락 위반, 고의4구, 주루사 등)로 나눕니다. 투구마다 B-S-O를 계산했고, 기록을 다시 재생한 결과와 대조해 불일치가 0건임을 확인했습니다. 정답은 사람이 단 라벨이 아니라 실제 경기 기록입니다.</p>
+
+    <h3>2. 이벤트별 대사 템플릿</h3>
+    <p>이벤트마다 캐스터 대사 후보를 여러 개 두고 무작위로 고릅니다. 기본 템플릿을 만든 뒤, 실제 중계 3경기의 자막을 분석해 자주 쓰는 표현과 말버릇을 보강했습니다. 자막 원문은 배포하지 않습니다.</p>
+    <dl class="def">
+      <dt>도입</dt><dd>이닝과 공격 팀, 스코어, 투수와 타자 소개 <q>노아웃, 타석에는 이우성.</q></dd>
+      <dt>판정</dt><dd>투구마다 한 번. 볼 10가지, 스트라이크 6가지, 헛스윙 5가지, 파울 7가지 표현에 <q>초구</q>, 구종과 구속, <q>자,</q>를 확률로 붙입니다.</dd>
+      <dt>카운트 재언급</dt><dd>판정 뒤 30%. 실제 중계에서 가장 많이 쓰는 <q>투앤원</q> 형식 위주</dd>
+      <dt>타석 종료</dt><dd>삼진, 안타, 아웃, 병살, 볼넷, 몸에 맞는 공 등 결과별 표현</dd>
+      <dt>해설위원</dt><dd>맞장구와 결과에 맞는 코멘트. 실제 중계처럼 타석이 끝나면 대부분 한마디 합니다.</dd>
+    </dl>
+    <p class="muted">정답이 흐려지지 않도록 카운트 숫자는 재언급에서만 말하고, 해설위원의 일반 코멘트에는 판정 단어를 쓰지 않습니다.</p>
+
+    <h3>3. 대본: Easy와 Hard</h3>
+    <p>템플릿은 하나입니다. Easy는 템플릿 문장 그대로입니다. Hard는 판정 생략·해설 빈도 같은 설정을 바꾸고, 드문 이벤트가 있는 클립을 섞은 뒤, 판정과 해설 문장을 LLM으로 다시 씁니다.</p>
+    <div class="table-wrap"><table class="data">
+      <tr><th></th><th>Easy</th><th>Hard</th></tr>
+      <tr><td>판정 생략</td><td>없음</td><td>생략 가능한 투구의 50% <span class="sub">같은 타석에서 뒤에 카운트 언급이 있는 투구만</span></td></tr>
+      <tr><td>해설위원</td><td>맞장구, 결과에 맞는 코멘트</td><td>더 자주 (일반 투구 뒤 15% → 35%), 그중 20%는 판정 단어가 들어간 방해 코멘트</td></tr>
+      <tr><td>위치로만 전하는 판정</td><td>없음</td><td>볼·스트라이크 판정의 절반 <span class="sub"><q>바깥쪽 꽉 찬 공</q>, <q>몸쪽 낮았고요</q></span></td></tr>
+      <tr><td>드문 이벤트</td><td>없음</td><td>절반의 클립 <span class="sub">피치클락 위반, 투구 없는 볼넷, 주루사</span></td></tr>
+      <tr><td>문장</td><td>템플릿 그대로</td><td>LLM 의역 <span class="sub">판정 단어 없는 묘사가 많음</span></td></tr>
+    </table></div>
+
+    <figure class="example script">
+      <div class="example-head"><strong>Easy 대본</strong><span>train 20240404NCLG02024_10T</span></div>
+      <table>
+        <tr><td class="t">24.3초</td><td class="who">캐스터</td><td>원아웃, 타석에는 권희동.</td><td class="kind"></td></tr>
+        <tr><td class="t">27.0초</td><td class="who">캐스터</td><td>자, 초구, 바깥쪽 스트라이크.</td><td class="kind">판정</td></tr>
+        <tr class="q"><td class="t">30.3초</td><td class="who">질의</td><td class="ans">0볼 1스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr><td class="t">30.4초</td><td class="who">해설</td><td>좋은 코스로 들어왔어요.</td><td class="kind">코멘트</td></tr>
+        <tr><td class="t">33.0초</td><td class="who">캐스터</td><td>슬라이더, 바깥쪽 볼입니다.</td><td class="kind">판정</td></tr>
+        <tr><td class="t">36.7초</td><td class="who">캐스터</td><td>원앤원입니다.</td><td class="kind">재언급</td></tr>
+        <tr class="q"><td class="t">37.9초</td><td class="who">질의</td><td class="ans">1볼 1스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr><td class="t">38.0초</td><td class="who">캐스터</td><td>자, 124킬로 체인지업, 바깥쪽 볼이고요.</td><td class="kind">판정</td></tr>
+        <tr class="q"><td class="t">42.3초</td><td class="who">질의</td><td class="ans">2볼 1스트라이크 1아웃</td><td class="kind"></td></tr>
+        <tr><td class="t">42.4초</td><td class="who">해설</td><td>중요한 순간입니다.</td><td class="kind">코멘트</td></tr>
+      </table>
+      <figcaption class="note">Easy에도 해설위원이 나오지만, 판정 단어가 없는 코멘트와 맞장구뿐입니다.</figcaption>
+    </figure>
+
+    <figure class="example script">
+      <div class="example-head"><strong>Hard 대본</strong><span>train 20230809NCSK02023_01T</span></div>
+      <table>
+        <tr><td class="t">7.8초</td><td class="who">캐스터</td><td>노아웃, 타석에는 손아섭.</td><td class="kind"></td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>초구~3구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr><td class="t">10.6초</td><td class="who">캐스터</td><td>볼카운트 쓰리볼.</td><td class="kind">재언급</td></tr>
+        <tr class="q"><td class="t">12.5초</td><td class="who">질의</td><td class="ans">3볼 0스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr><td class="t">12.6초</td><td class="who">해설</td><td>풀카운트가 되면 투수 입장에서는 부담이 커지죠.</td><td class="kind">방해 해설</td></tr>
+        <tr><td class="t">16.6초</td><td class="who">캐스터</td><td>바깥쪽으로 정확하게 들어옵니다.</td><td class="kind">묘사 = 스트라이크</td></tr>
+        <tr class="q"><td class="t">18.7초</td><td class="who">질의</td><td class="ans">3볼 1스트라이크 0아웃</td><td class="kind"></td></tr>
+        <tr><td class="t">18.8초</td><td class="who">해설</td><td>투수 입장에서는 풀카운트를 피하고 싶어하죠.</td><td class="kind">방해 해설</td></tr>
+        <tr class="gap"><td class="t"></td><td class="who"></td><td>5구 판정 없음</td><td class="kind">생략</td></tr>
+        <tr><td class="t">22.4초</td><td class="who">캐스터</td><td>풀카운트.</td><td class="kind">재언급</td></tr>
+        <tr class="q"><td class="t">23.7초</td><td class="who">질의</td><td class="ans">3볼 2스트라이크 0아웃</td><td class="kind"></td></tr>
+      </table>
+      <figcaption class="note">판정이 생략된 초구~3구에는 질의가 없습니다. 뒤의 <q>쓰리볼</q>을 들은 다음부터 질의합니다.</figcaption>
+    </figure>
+
+    <h3>4. 의역과 검증 (Hard)</h3>
+    <p>Gemma 4 31B가 판정과 해설 문장을 문맥에 맞게 다시 씁니다. 도입, 카운트 재언급, 이닝 종료는 템플릿 그대로 둬서 상태 정보는 바뀌지 않습니다. 의역은 세 번 거릅니다.</p>
+    <ol>
+      <li><strong>형식 검사</strong>: 없던 숫자·구종·판정이 생기거나 서로 다른 판정이 섞인 문장은 버립니다.</li>
+      <li><strong>블라인드 판정</strong>: 계열이 다른 EXAONE 4.5 33B가 원문을 모른 채 판정을 분류하고, 원래 판정과 같을 때만 채택합니다. 떨어지면 템플릿 원문을 씁니다. 대상 23,879문장 중 20,514문장(85.9%)이 채택됐습니다.</li>
+      <li><strong>사람 감수</strong>: 원문과 정답을 모른 채 의역 100문장을 판정했을 때 판정 문장은 <strong>75문장 모두</strong>, 해설은 25문장 중 24문장이 원래 판정과 일치했고, 2%는 표현이 어색했습니다.</li>
+    </ol>
+
+    <h3>5. 음성 합성과 질의 배치</h3>
+    <p>VoxCPM2로 설계한 가상의 캐스터 7명, 해설위원 5명 목소리로 합성합니다. 실존 인물의 목소리는 쓰지 않았습니다. 홈런·장타·경기 막판 접전 장면은 흥분한 말투로 읽습니다. 합성하면서 나온 발화 시각을 이용해, 판정이 전해진 직후·다음 말이 시작되기 전에 질의를 놓습니다.</p>
   </section>
 
   <section id="baseline">
@@ -268,15 +563,14 @@ footer .in { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; font-si
     </ol>
     <div class="table-wrap"><table class="data sticky">
       <tr><th>ASR</th><th class="n">CER</th><th class="n">exact</th><th class="n">Easy</th><th class="n">Hard</th></tr>
-      <tr><td>Whisper large-v3</td><td class="n">12.5%</td><td class="n">71.3</td><td class="n">81.4</td><td class="n">61.7</td></tr>
-      <tr><td>Qwen3-ASR-1.7B + ForcedAligner</td><td class="n">3.8%</td><td class="n best">75.0</td><td class="n">85.3</td><td class="n">65.1</td></tr>
+      <tr><td>Whisper large-v3 + silero VAD</td><td class="n">4.9%</td><td class="n best">78.3</td><td class="n">87.4</td><td class="n">71.4</td></tr>
+      <tr><td>Qwen3-ASR-1.7B + ForcedAligner</td><td class="n">5.8%</td><td class="n">77.2</td><td class="n">89.0</td><td class="n">68.2</td></tr>
     </table></div>
-    <p class="muted">dev + test 300클립, 질의 4,687개 기준이라 test만 쓰는 리더보드 숫자와 다릅니다. 코드: <a href="https://github.com/jhm991231/kbo-listen/blob/main/notebooks/08_baseline_rules.ipynb">08_baseline_rules.ipynb</a></p>
+    <p class="muted">dev + test 600클립, 질의 9,876개 기준이라 test만 쓰는 리더보드 숫자와 다릅니다. 코드: <a href="https://github.com/jhm991231/kbo-listen/blob/main/notebooks/08_baseline_rules.ipynb">08_baseline_rules.ipynb</a></p>
     <ul>
       <li>키워드 규칙은 일부러 단순하게 만들었습니다. <q>카운트 투앤원</q>, <q>원아웃, 타석에는</q> 같은 언급이 나오면 상태를 바로잡습니다.</li>
-      <li>Hard에서 처음 틀리는 지점을 대본으로 분류하면 판정 단어가 없는 묘사(<q>뒤쪽으로 걷어냅니다</q>) 45%, 판정 생략 21%, 방해 해설 20%입니다 (Qwen3-ASR, dev + test).</li>
-      <li>Qwen3-ASR은 합성에 쓴 Qwen3-TTS와 같은 계열이라 합성 음성에 유리할 수 있습니다.</li>
-      <li>Whisper는 같은 구절을 두 번 받아쓰거나(23클립), 무음 구간에서 '자막 제공 및 광고' 같은 없는 말을 지어냅니다(62클립). Qwen3-ASR에서는 거의 없었습니다 (dev + test 300클립 기준).</li>
+      <li>Whisper는 30초 단위로 기계적으로 자르면 조각 경계에서 말이 빠지거나 두 번 들어가고 무음에서 없는 말을 지어냅니다. silero VAD로 말소리 구간을 찾아 25초 이하로 묶어 넣으면 CER이 4.9%로 줄어듭니다.</li>
+      <li>규칙은 dev·train 오답만 보고 고쳤습니다. dev와 test 점수 차이는 1%p 안쪽입니다.</li>
     </ul>
 
     <h3>참가자용 도구: 상태머신</h3>
@@ -287,24 +581,46 @@ actions = [(12.5, "strike", {}), (14.3, "ball", {}), (17.4, "in_play", {"outs": 
 pred = answer_queries(actions, query_times=[13.0, 15.0, 18.0])</code></pre>
   </section>
 
+  <section id="method">
+    <h2>제안 방법: 단어 태깅</h2>
+    <ol class="pipeline" aria-label="제안 방법 처리 순서">
+      <li>음성</li><li>ASR (단어별 시각)</li><li>질의마다 새 단어 태깅</li><li>상태머신</li><li>질의 시각별 B-S-O</li>
+    </ol>
+    <p>베이스라인의 키워드 규칙 자리에 학습한 태거를 넣었습니다. ASR과 상태머신은 그대로입니다. 판정, 카운트 언급, 타자 소개 발화의 <strong>마지막 단어</strong>에 라벨(볼, 스트라이크, 파울, 안타, 아웃, 카운트 언급, 타자 소개 등)을 붙이고, 나머지 단어는 라벨 없음입니다. 카운트와 아웃 숫자는 라벨이 붙은 단어 바로 앞에서 읽습니다.</p>
+    <dl class="def">
+      <dt>온라인</dt><dd>질의 시각 <code>t</code>마다 <code>t</code> 전에 끝난 새 단어만 앞 문맥 48단어와 함께 넣고, 새 단어의 라벨만 읽습니다. 뒤에 올 말은 보지 않습니다.</dd>
+      <dt>모델</dt><dd><code>klue/roberta-base</code> 토큰 분류</dd>
+      <dt>학습 라벨</dt><dd>train에서 자동으로 만듭니다. 대본은 경기 기록으로 발화별 라벨을 계산하고, Qwen3-ASR로 받아쓴 train은 단어 시각으로 대본 발화를 찾아 라벨을 옮겨 붙입니다. 사람이 단 라벨은 없습니다.</dd>
+      <dt>평가</dt><dd>설정은 모두 dev로 정했고, test는 마지막에 한 번만 평가했습니다.</dd>
+    </dl>
+    <div class="table-wrap"><table class="data sticky">
+      <tr><th>입력</th><th class="n">키워드 규칙</th><th class="n">단어 태깅</th><th class="n">Easy</th><th class="n">Hard</th><th class="n">dev</th></tr>
+      <tr><td>Qwen3-ASR + ForcedAligner</td><td class="n">76.9</td><td class="n best">93.1</td><td class="n">98.4</td><td class="n">89.7</td><td class="n">93.1</td></tr>
+      <tr><td>Whisper large-v3 + silero VAD</td><td class="n">78.1</td><td class="n best">93.1</td><td class="n">93.8</td><td class="n">92.7</td><td class="n">92.9</td></tr>
+      <tr><td>대본 그대로<span class="sub">완벽한 받아쓰기</span></td><td class="n">86.2</td><td class="n">99.5</td><td class="n">99.8</td><td class="n">99.3</td><td class="n">99.2</td></tr>
+    </table></div>
+    <p class="muted">test exact 기준 (dev 열만 dev). 코드: <a href="https://github.com/jhm991231/kbo-listen/blob/main/kbolisten/events.py">events.py</a>, <a href="https://github.com/jhm991231/kbo-listen/blob/main/notebooks/12_event_tagger.ipynb">12_event_tagger.ipynb</a></p>
+    <ul>
+      <li><strong>Hard에서 가장 많이 오릅니다.</strong> Qwen3-ASR 기준 68.9에서 89.7로, 묘사로만 전하는 판정과 방해 해설을 키워드로는 가리지 못하던 부분입니다.</li>
+      <li>대본을 그대로 넣으면 99.5입니다. 남은 오류는 대부분 ASR이 잘못 들은 말과 단어 시각에서 옵니다.</li>
+      <li><strong>받아쓰기로 학습하는 게 중요합니다.</strong> 대본만으로 학습하면 dev 82.3, train 받아쓰기를 더하면 93.1입니다. ASR이 실제로 틀리는 방식(<q>원앤원</q> → <q>원에 원</q>)을 배웁니다.</li>
+      <li>Whisper 받아쓰기는 학습에 쓰지 않았는데도 93.1입니다. 다만 판정 발화의 마지막 단어 끝 시각을 바로 뒤 질의보다 늦게 찍는 경우가 2.5%(Qwen3 0.3%) 있어서, 그 질의에서는 판정을 아직 못 들은 셈이 됩니다.</li>
+      <li><q>안타입니다</q>인데 같은 플레이에서 주자가 잡혀 아웃 수가 늘어나는 경우처럼, 문장만으로는 정할 수 없는 판정이 있습니다. 다음 타자 소개(<q>원아웃, 타석에는</q>)가 아웃 수를 바로잡습니다.</li>
+      <li>먼저 시도한 발화 분류(노트북 10·11)는 대본에서는 99.6이었지만 ASR에서는 66~67이었습니다. 받아쓰기를 발화 단위로 잘라야 하는데 경계를 정확히 찾지 못했습니다. 단어 태깅에는 자르는 단계가 없습니다.</li>
+    </ul>
+  </section>
+
   <section id="data">
     <h2>데이터셋</h2>
     <div class="table-wrap"><table class="data narrow">
       <tr><th>split</th><th>시즌</th><th class="n">클립 (Easy / Hard)</th><th class="n">질의</th><th>공개 파일</th></tr>
-      <tr><td>train</td><td>2023 · 2024 · 2025 절반</td><td class="n">1,000 (500 / 500)</td><td class="n">16,159</td><td>음성, 질의, 정답, 대본, 메타</td></tr>
-      <tr><td>dev</td><td>2025 나머지 절반</td><td class="n">100 (50 / 50)</td><td class="n">1,534</td><td>음성, 질의, 정답, 메타</td></tr>
-      <tr><td>test</td><td>2026</td><td class="n">200 (100 / 100)</td><td class="n">3,153</td><td>음성, 질의, 메타 <span class="sub">정답 비공개</span></td></tr>
+      <tr><td>train</td><td>2023 · 2024 · 2025 절반</td><td class="n">2,000 (1,000 / 1,000)</td><td class="n">32,289</td><td>음성, 질의, 정답, 대본, 메타</td></tr>
+      <tr><td>dev</td><td>2025 나머지 절반</td><td class="n">200 (100 / 100)</td><td class="n">3,312</td><td>음성, 질의, 정답, 메타</td></tr>
+      <tr><td>test</td><td>2026</td><td class="n">400 (150 / 250)</td><td class="n">6,564</td><td>음성, 질의, 메타 <span class="sub">정답 비공개</span></td></tr>
     </table></div>
-    <p class="muted">경기 단위로 split을 나눠 같은 경기가 두 split에 걸치지 않습니다. 음성은 24kHz mono WAV입니다.</p>
+    <p class="muted">경기 단위로 split을 나눠 같은 경기가 두 split에 걸치지 않습니다. 음성은 24kHz mono WAV, 모두 70.3시간입니다.</p>
 
-    <h3>트랙</h3>
-    <div class="table-wrap"><table class="data">
-      <tr><th></th><th>Easy</th><th>Hard</th></tr>
-      <tr><td>판정 생략</td><td>없음</td><td>생략 가능한 투구의 50% <span class="sub">같은 타석에서 뒤에 카운트 언급이 있는 투구만</span></td></tr>
-      <tr><td>해설위원</td><td>맞장구, 결과에 맞는 코멘트</td><td>더 자주, 그리고 판정 단어가 들어간 일반론</td></tr>
-      <tr><td>대본</td><td>템플릿</td><td>LLM 의역 <span class="sub">판정 단어 없는 묘사가 많음</span></td></tr>
-      <tr><td>드문 이벤트</td><td>없음</td><td>절반의 클립 <span class="sub">피치클락 위반, 투구 없는 볼넷, 주루사</span></td></tr>
-    </table></div>
+    <p>train·dev는 Easy와 Hard가 반씩이고, test는 Hard가 더 많습니다. 두 트랙의 차이는 <a href="#pipeline">파이프라인</a> 3단계에 있습니다.</p>
 
     <h3>파일 형식</h3>
 <pre><code>{split}/
@@ -314,7 +630,7 @@ pred = answer_queries(actions, query_times=[13.0, 15.0, 18.0])</code></pre>
   scripts.jsonl           발화별 텍스트·화자·시작/끝 시각   train만
   meta.jsonl              트랙, 태그, 시즌, 목소리</code></pre>
     <h3>받기</h3>
-    <p>평가용 파일(dev·test 질의와 메타, dev 정답, dev 음성 샘플 5클립)은 <a href="https://github.com/jhm991231/kbo-listen/tree/main/dataset">GitHub 저장소의 <code>dataset/</code></a>에 있습니다. 전체 음성(약 6GB)은 <a href="https://huggingface.co/datasets/hyeonmin1/kbo-listen">Hugging Face</a>에 있고, 저장소에서 아래 명령으로 받습니다.</p>
+    <p>평가용 파일(dev·test 질의와 메타, dev 정답, dev 음성 샘플 5클립)은 <a href="https://github.com/jhm991231/kbo-listen/tree/main/dataset">GitHub 저장소의 <code>dataset/</code></a>에 있습니다. 전체 음성(약 12GB)은 <a href="https://huggingface.co/datasets/hyeonmin1/kbo-listen">Hugging Face</a>에 있고, 저장소에서 아래 명령으로 받습니다.</p>
 <pre><code>pip install huggingface_hub
 python -m kbolisten.download --splits dev test</code></pre>
   </section>
@@ -329,12 +645,15 @@ python -m kbolisten.download --splits dev test</code></pre>
 
   <section id="leaderboard">
     <h2>리더보드</h2>
-    <p class="muted">test 200클립, 질의 3,153개 기준 · 마지막 갱신 <span class="nw">2026-10-29</span></p>
+    <p class="muted">데이터셋 v2 test 400클립, 질의 6,564개 기준 · 마지막 갱신 <span class="nw">2026-11-30</span></p>
     <div class="table-wrap"><table class="data wide sticky">
       <tr><th>방법</th><th class="n">exact</th><th class="n">Easy</th><th class="n">Hard</th><th class="n">B</th><th class="n">S</th><th class="n">O</th><th class="n">날짜</th></tr>
-      <tr><td>Qwen3-ASR + 키워드 규칙<span class="sub">베이스라인</span></td><td class="n best">73.7</td><td class="n">83.4</td><td class="n">64.8</td><td class="n">84.6</td><td class="n">87.5</td><td class="n">92.6</td><td class="n">2026-10-29</td></tr>
-      <tr><td>Whisper large-v3 + 키워드 규칙<span class="sub">베이스라인</span></td><td class="n">70.0</td><td class="n">79.7</td><td class="n">61.0</td><td class="n">82.7</td><td class="n">86.6</td><td class="n">89.4</td><td class="n">2026-10-29</td></tr>
-      <tr><td>모든 질의에 0볼 0스트라이크 0아웃<span class="sub">찍기 기준선</span></td><td class="n">2.7</td><td class="n">2.6</td><td class="n">2.8</td><td class="n">45.7</td><td class="n">42.2</td><td class="n">26.8</td><td class="n">2026-10-29</td></tr>
+      <tr><td>Qwen3-ASR-1.7B 미세조정 + 상태머신<span class="sub">Hellcat</span></td><td class="n best">99.5</td><td class="n">99.6</td><td class="n">99.4</td><td class="n">99.9</td><td class="n">99.9</td><td class="n">99.5</td><td class="n">2026-11-30</td></tr>
+      <tr><td>Whisper large-v3 + VAD + 단어 태깅<span class="sub">주최 측 참고 방법</span></td><td class="n">93.1</td><td class="n">93.8</td><td class="n">92.7</td><td class="n">96.2</td><td class="n">96.3</td><td class="n">97.9</td><td class="n">2026-11-22</td></tr>
+      <tr><td>Qwen3-ASR + 단어 태깅<span class="sub">주최 측 참고 방법</span></td><td class="n">93.1</td><td class="n">98.4</td><td class="n">89.7</td><td class="n">95.8</td><td class="n">96.3</td><td class="n">99.1</td><td class="n">2026-11-22</td></tr>
+      <tr><td>Whisper large-v3 + VAD + 키워드 규칙<span class="sub">베이스라인</span></td><td class="n">78.1</td><td class="n">88.1</td><td class="n">71.8</td><td class="n">89.6</td><td class="n">88.8</td><td class="n">93.5</td><td class="n">2026-11-21</td></tr>
+      <tr><td>Qwen3-ASR + 키워드 규칙<span class="sub">베이스라인</span></td><td class="n">76.9</td><td class="n">89.4</td><td class="n">68.9</td><td class="n">89.7</td><td class="n">86.6</td><td class="n">93.3</td><td class="n">2026-11-21</td></tr>
+      <tr><td>모든 질의에 0볼 0스트라이크 0아웃<span class="sub">찍기 기준선</span></td><td class="n">3.4</td><td class="n">2.6</td><td class="n">3.9</td><td class="n">46.2</td><td class="n">43.2</td><td class="n">27.6</td><td class="n">2026-11-21</td></tr>
     </table></div>
     <dl class="def legend">
       <dt>exact</dt><dd>질의에서 B, S, O 세 값이 모두 맞은 비율. 순위는 이 값으로 매깁니다.</dd>
@@ -342,7 +661,7 @@ python -m kbolisten.download --splits dev test</code></pre>
       <dt>B · S · O</dt><dd>볼, 스트라이크, 아웃 각각의 정확도</dd>
       <dt>찍기 기준선</dt><dd>음성을 듣지 않고 늘 같은 답을 낼 때의 점수. 이보다 낮으면 듣지 않은 것과 같습니다.</dd>
     </dl>
-    <p class="muted">아직 참가자 제출이 없습니다. 제출하면 채점해서 이 표에 추가합니다.</p>
+    <p class="muted">주최 측 참고 방법과 베이스라인은 순위 비교용입니다. 제출을 받는 대로 채점해서 이 표에 추가합니다.</p>
   </section>
 
   <section id="rules">
@@ -379,17 +698,39 @@ python -m kbolisten.download --splits dev test</code></pre>
     <h3>일정</h3>
     <div class="table-wrap"><table class="data">
       <tr><td>2026-10-29</td><td>데이터셋, 평가 코드, 베이스라인 공개 · 제출 시작</td></tr>
+      <tr><td>2026-11-21</td><td>데이터셋 v2로 교체 (2,600클립, 목소리 12명). v1은 <a href="https://github.com/jhm991231/kbo-listen/tree/v1.0">v1.0 태그</a>와 Hugging Face revision <code>v1.0</code></td></tr>
       <tr><td>상시</td><td>제출을 받는 대로 채점해 리더보드 갱신</td></tr>
     </table></div>
   </section>
 
   <section id="limits">
-    <h2>한계와 출처</h2>
+    <h2>한계</h2>
     <ul>
       <li>합성 음성만 있고 실제 중계 음성 평가는 없습니다. 관중 소음도 없습니다.</li>
-      <li>목소리 5개가 모든 split에 나옵니다. 처음 듣는 목소리에 대한 일반화는 측정하지 않습니다.</li>
+      <li>목소리 12명이 모든 split에 나옵니다. 처음 듣는 목소리에 대한 일반화는 측정하지 않습니다.</li>
       <li>질의 대상은 B-S-O뿐입니다. 점수와 주자는 다루지 않습니다.</li>
     </ul>
+  </section>
+
+  <section id="refs">
+    <h2>출처</h2>
+    <p>데이터셋 v2를 만들고 베이스라인과 제안 방법을 돌리는 데 쓴 데이터와 모델입니다.</p>
+    <div class="table-wrap"><table class="data">
+      <tr><th>용도</th><th>데이터·모델</th><th>라이선스</th></tr>
+      <tr><td>경기 기록 (정답)</td><td><a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">slothman3878/kbo_playbyplay</a></td><td>CC BY 4.0</td></tr>
+      <tr><td>음성 합성</td><td><a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a> (OpenBMB)</td><td>Apache 2.0</td></tr>
+      <tr><td>목소리 설계 (캐스터 1명)</td><td><a href="https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B">Ming-3.0-tts-0.5B</a> (inclusionAI)</td><td>MIT</td></tr>
+      <tr><td>대본 의역 (Hard)</td><td><a href="https://huggingface.co/google/gemma-4-31B-it">Gemma 4 31B</a> (Google)</td><td>Apache 2.0</td></tr>
+      <tr><td>의역 검증</td><td><a href="https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B">EXAONE 4.5 33B</a> (LG AI Research). 판정 라벨만 쓰고 대본에는 들어가지 않음</td><td>EXAONE AI Model License 1.2 - NC</td></tr>
+      <tr><td>받아쓰기</td><td><a href="https://huggingface.co/openai/whisper-large-v3">Whisper large-v3</a> (OpenAI)</td><td>Apache 2.0</td></tr>
+      <tr><td>음성 구간 검출</td><td><a href="https://github.com/snakers4/silero-vad">silero-vad</a></td><td>MIT</td></tr>
+      <tr><td>받아쓰기</td><td><a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B</a>, 단어 시각 <a href="https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B">Qwen3-ForcedAligner-0.6B</a> (Qwen)</td><td>Apache 2.0</td></tr>
+      <tr><td>제안 방법 단어 태거</td><td><a href="https://huggingface.co/klue/roberta-base">klue/roberta-base</a> (KLUE)</td><td>모델 카드에 표기 없음 (KLUE 저장소는 CC BY-SA 4.0)</td></tr>
+    </table></div>
+
+    <h3>이 챌린지의 라이선스</h3>
+    <p>코드는 MIT, 데이터셋 v2는 CC BY-NC 4.0입니다. 의역 검증에 쓴 EXAONE 4.5가 비상업 라이선스라서 데이터셋도 비상업으로 냅니다. v1은 CC BY 4.0입니다.</p>
+
     <h3>인용</h3>
 <pre><code>@misc{kbolisten2026,
   title        = {KBO-Listen: 야구 중계를 듣고 볼카운트를 맞히는 음성인식 챌린지},
@@ -397,7 +738,6 @@ python -m kbolisten.download --splits dev test</code></pre>
   howpublished = {\url{https://github.com/jhm991231/kbo-listen}},
   note         = {데이터셋: https://huggingface.co/datasets/hyeonmin1/kbo-listen}
 }</code></pre>
-    <p class="muted">코드 MIT · 데이터셋 CC BY 4.0 · 경기 기록: slothman3878/kbo_playbyplay (CC BY 4.0) · 음성 합성: Qwen3-TTS (Apache 2.0) · 의역: Qwen3-32B (Apache 2.0) · 의역 검증: Gemma 3 27B (검증에만 사용, 출력은 배포하지 않음) · 베이스라인 ASR: Whisper large-v3 (MIT), Qwen3-ASR-1.7B (Apache 2.0)</p>
   </section>
 
   </div>
@@ -417,6 +757,63 @@ document.querySelectorAll('.table-wrap').forEach(function (w) {
   window.addEventListener('resize', update);
   update();
 });
+</script>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.clip-tab')];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const reveal = document.getElementById('reveal-all');
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function select(i) {
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+      if (i !== j) panels[j].querySelector('audio').pause();
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const k = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      select(k); tabs[k].focus();
+    });
+  });
+  panels.forEach(p => {
+    const audio = p.querySelector('audio'), box = p.querySelector('.script-scroll');
+    const lines = [...p.querySelectorAll('tr[data-t]:not(.q)')], qs = [...p.querySelectorAll('tr.q')];
+    let cur = null;
+    function update() {
+      const t = audio.currentTime;
+      qs.forEach(r => {
+        const a = r.querySelector('.ans'), show = reveal.checked || t >= +r.dataset.t;
+        a.textContent = show ? a.dataset.ans : '?';
+        r.classList.toggle('pending', !show);
+      });
+      let now = null;
+      if (t > 0) for (const r of lines) { if (+r.dataset.t <= t) now = r; else break; }
+      if (now === cur) return;
+      if (cur) cur.classList.remove('now');
+      if (now) now.classList.add('now');
+      cur = now;
+      if (now && !audio.paused) {
+        const top = box.scrollTop + now.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3;
+        box.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+    audio.addEventListener('timeupdate', update);
+    audio.addEventListener('seeked', update);
+    p.querySelectorAll('.seek').forEach(b => b.addEventListener('click', () => {
+      audio.currentTime = +b.closest('tr').dataset.t;
+      audio.play();
+    }));
+    p.update = update;
+    update();
+  });
+  reveal.addEventListener('change', () => panels.forEach(p => p.update()));
+  select(0);
+})();
 </script>
 </body>
 </html>
