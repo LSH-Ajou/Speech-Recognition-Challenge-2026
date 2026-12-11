@@ -9,6 +9,7 @@ body{margin:28px auto;padding:0 20px;max-width:1080px;color:#202020;background:w
 .shared-registration{border-top:1px solid #aaa;margin-top:24px;padding-top:4px}.shared-registration input[type=text],.shared-registration input[type=url],.shared-registration textarea{display:block;box-sizing:border-box;width:100%;max-width:650px;padding:7px;border:1px solid #999;border-radius:0;font:15px/1.5 sans-serif}.shared-registration textarea{max-width:100%;overflow-wrap:anywhere;font:12px/1.4 monospace}.sharing-consent{display:flex;align-items:start;gap:9px}.sharing-consent input{margin-top:7px}.shared-result td{background:#f2f7f0}.shared-summary{margin:18px 0;border-block:1px solid #bbb;padding:8px 0}.shared-summary td{overflow-wrap:anywhere}.shared-summary table{min-width:620px}#local-history table{min-width:450px}
 .participation-reasons{list-style:none;padding-left:0}.participation-reasons li{margin:18px 0}.participation-reasons h3{margin:0}.participation-reasons p{margin:5px 0}.result-diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:15px;border-block:1px solid #bbb;padding:12px 0}.result-diagnostics dt{font-size:15px}.result-diagnostics dd{margin:3px 0 0;font-size:22px;color:#253f53;font-variant-numeric:tabular-nums}@media(max-width:450px){.result-diagnostics{grid-template-columns:1fr;gap:8px}}
 .research-figure{margin:22px 0}.research-figure img{display:block;width:100%;height:auto}.research-figure figcaption{margin-top:8px}#research caption{text-align:left;font-weight:bold;padding-bottom:7px}#research th[scope=row]{font-weight:normal}#research .research-selected>*{background:#edf4fa;font-weight:bold}
+th.team-name,th[data-t="teamMethod"],th[data-t="modernTeam"],tr[data-team="Hellcat"] .registered-name,tr[data-team="Team 03"] .registered-name{color:#1d4ed8}
 </style></head><body>
 <a class="skip" href="#main" data-t="skip">본문으로 건너뛰기</a>
 <div class="language"><button id="language" type="button" aria-label="Switch language">English</button></div>
@@ -85,10 +86,10 @@ python -m scripts.evaluate --references datasets/tye-ko-asr-v2/eval/references.j
 <section id="baselines"><h2>Leaderboard</h2><p><a href="#modern-eval" data-t="modernJump">공개 ASR 모델 비교 보기</a></p><p data-t="comparison">분할을 고르면 같은 발화를 평가한 시스템끼리 비교할 수 있습니다. Public Eval에서는 GitHub에 등록된 참가 기록도 확인할 수 있습니다.</p><label><span data-t="splitLabel">표시할 분할</span> <select id="benchmarkSplit"><option value="eval" data-t="evalOption">Public Eval · 409발화</option><option value="test" data-t="testOption">Private Test · 1,750발화</option></select></label>
 <div id="sweep-eval">
 <h3 data-t="sweepTitleeval">Public Eval · 시스템 성능 비교</h3>
-<p data-t="sweepEvalScope">409발화 · 정답 18,043자. 12월 11일 비교에서 Team 03 Final은 146오류였고, 당시 등록 1위 Hellcat은 161오류였습니다. Final은 미등록 후보입니다. 현재 등록 기록은 아래 참가 기록 표에서 확인하세요.</p>
+<p data-t="sweepEvalScope">409발화 · 정답 18,043자. 12월 11일 비교에서 Team 03의 음향 기반 선택적 교정은 146오류였고, 당시 등록 1위 Hellcat (@p030610)은 161오류였습니다. 146오류는 운영자 비교 실험의 측정값입니다. GitHub에 등록된 참가 점수는 아래 표에서 확인하세요.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col"><span data-t="measuredRank">비교 순위</span></th><th scope="col">System</th><th scope="col" class="num"><span data-t="charErrors">문자 오류 수</span></th><th scope="col" class="num">Micro CER ↓</th><th scope="col" class="num"><span data-t="cleanHarmPct">정상 문자 훼손률 ↓</span></th></tr></thead><tbody>
-<tr><td class="num">1</td><th scope="row">Team 03 Final · <span data-t="unregistered">미등록 후보</span></th><td class="num">146</td><td class="num">0.8092%</td><td class="num">0.1199%</td></tr>
-<tr><td class="num">2</td><th scope="row">Hellcat</th><td class="num">161</td><td class="num">0.8923%</td><td class="num">0.0599%</td></tr>
+<tr><td class="num">1</td><th scope="row" data-t="teamMethod">Team 03 · 음향 기반 선택적 교정</th><td class="num">146</td><td class="num">0.8092%</td><td class="num">0.1199%</td></tr>
+<tr><td class="num">2</td><th scope="row" class="team-name">Hellcat · @p030610</th><td class="num">161</td><td class="num">0.8923%</td><td class="num">0.0599%</td></tr>
 <tr><td class="num">3</td><th scope="row">SenseVoiceSmall CTC</th><td class="num">289</td><td class="num">1.6017%</td><td class="num">0.5994%</td></tr>
 <tr><td class="num">4</td><th scope="row">Fun-ASR MLT Nano</th><td class="num">597</td><td class="num">3.3088%</td><td class="num">2.0918%</td></tr>
 <tr><td class="num">5</td><th scope="row">Qwen3-ASR 1.7B · BF16 (final component)</th><td class="num">810</td><td class="num">4.4893%</td><td class="num">1.3066%</td></tr>
@@ -104,9 +105,9 @@ python -m scripts.evaluate --references datasets/tye-ko-asr-v2/eval/references.j
 </tbody></table></div></div>
 <div id="sweep-test" hidden>
 <h3 data-t="sweepTitletest">Private Test · 시스템 성능 비교</h3>
-<p data-t="sweepTestScope">1,750발화 · 정답 74,358자. 표에 포함된 13개 시스템을 동일한 비공개 발화로 비교했습니다. Hellcat의 Test 측정값은 없어 순위에서 제외했습니다.</p>
+<p data-t="sweepTestScope">1,750발화 · 정답 74,358자. 표에 포함된 13개 시스템을 동일한 비공개 발화로 비교했습니다. Hellcat (@p030610)의 Test 측정값은 없어 순위에서 제외했습니다.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col"><span data-t="measuredRank">비교 순위</span></th><th scope="col">System</th><th scope="col" class="num"><span data-t="charErrors">문자 오류 수</span></th><th scope="col" class="num">Micro CER ↓</th><th scope="col" class="num"><span data-t="cleanHarmPct">정상 문자 훼손률 ↓</span></th></tr></thead><tbody>
-<tr><td class="num">1</td><th scope="row">Team 03 Final</th><td class="num">795</td><td class="num">1.0692%</td><td class="num">0.1470%</td></tr>
+<tr><td class="num">1</td><th scope="row" data-t="teamMethod">Team 03 · 음향 기반 선택적 교정</th><td class="num">795</td><td class="num">1.0692%</td><td class="num">0.1470%</td></tr>
 <tr><td class="num">2</td><th scope="row">SenseVoiceSmall CTC</th><td class="num">1,286</td><td class="num">1.7295%</td><td class="num">0.5576%</td></tr>
 <tr><td class="num">3</td><th scope="row">Fun-ASR MLT Nano</th><td class="num">2,647</td><td class="num">3.5598%</td><td class="num">2.0057%</td></tr>
 <tr><td class="num">4</td><th scope="row">Qwen3-ASR 1.7B · BF16 (final component)</th><td class="num">2,828</td><td class="num">3.8032%</td><td class="num">1.1556%</td></tr>
@@ -538,7 +539,7 @@ window.CHALLENGE_CONFIG_V2 = {
     $('sharedHistoryRows').replaceChildren();
     for(const item of (board?.history||[]).slice(-50).reverse()){
       const tr=document.createElement('tr');link(cell(tr,''),'#'+item.issue,`https://github.com/jhparktime/TURST-YOUR-EARS/issues/${item.issue}`);
-      cell(tr,date(item.submitted_at));cell(tr,(item.team||'—')+' · @'+item.github_login);if(item.code_url)link(cell(tr,''),item.method,item.code_url);else cell(tr,item.method||'—');cell(tr,t(item.status)+(item.reason?' · '+item.reason:''));cell(tr,item.metrics?item.metrics.micro_cer.toFixed(4)+'%':'—');$('sharedHistoryRows').append(tr)
+      cell(tr,date(item.submitted_at));tr.dataset.team=item.team||'';cell(tr,(item.team||'—')+' · @'+item.github_login).classList.add('registered-name');if(item.code_url)link(cell(tr,''),item.method,item.code_url);else cell(tr,item.method||'—');cell(tr,t(item.status)+(item.reason?' · '+item.reason:''));cell(tr,item.metrics?item.metrics.micro_cer.toFixed(4)+'%':'—');$('sharedHistoryRows').append(tr)
     }
     $('prepareShared').disabled=!file;
     $('sharedPackageHint').textContent=file?'':t('csvAgain');
@@ -566,7 +567,7 @@ window.CHALLENGE_CONFIG_V2 = {
   $('refreshShared').onclick=refresh;
   document.addEventListener('tye:render',render);
   window.TYECommunity={
-    entries(){return (board?.entries||[]).map(row=>({baseline:row.team+' · @'+row.github_login+' / '+row.method,split:'eval',metrics:row.metrics,shared:true,issue:row.issue}))},
+    entries(){return (board?.entries||[]).map(row=>({team:row.team,baseline:row.team+' · @'+row.github_login+' / '+row.method,split:'eval',metrics:row.metrics,shared:true,issue:row.issue}))},
     reset(){file=null;invalidate();render()},
     record(metrics,context){
       file=context.file;invalidate();
@@ -614,13 +615,13 @@ window.CHALLENGE_CONFIG_V2 = {
     researchNav:"Research results",
     researchAlt:"Left panel: error-slot recovery versus clean-character harm. Right panel: Micro CER versus clean-character harm.",
     sweepTitleeval:"Public Eval · System comparison",
-    sweepEvalScope:"409 utterances and 18,043 reference characters. In the December 11 comparison, Team 03 Final had 146 errors and Hellcat, the registered leader at the time, had 161. Final is an unregistered candidate. Current registered scores appear below.",
+    sweepEvalScope:"409 utterances and 18,043 reference characters. In the December 11 comparison, Team 03’s audio-grounded selective correction had 146 errors and Hellcat (@p030610), the registered leader at the time, had 161. The 146-error result is an organizer measurement. GitHub-registered participant scores appear below.",
     measuredRank:"Comparison rank",
     charErrors:"Character errors",
     cleanHarmPct:"Clean character harm ↓",
-    unregistered:"Unregistered candidate",
+    teamMethod:"Team 03 · Audio-Grounded Selective Correction",
     sweepTitletest:"Private Test · System comparison",
-    sweepTestScope:"1,750 utterances and 74,358 reference characters. The 13 systems shown here were scored on the same private audio. Hellcat has no Private Test measurement and is unranked.",
+    sweepTestScope:"1,750 utterances and 74,358 reference characters. The 13 systems shown here were scored on the same private audio. Hellcat (@p030610) has no Private Test measurement and is unranked.",
     registeredTitle:"Public Eval · Registered results and baselines",
     modernTitle:"Open models on Public Eval",
     modernIntro:"All rows use the same 409 utterances and scoring rules. The audio-only rows compare ASR models. Team 03 also uses the supplied draft and a selector fitted on Train.",
@@ -894,7 +895,7 @@ loading:'공개 평가 데이터를 불러오는 중입니다…',ready:'공개 
     if(!baselines)return;
     $('benchmarkRows').replaceChildren();$('sourceRows').replaceChildren();$('benchmarkStatus').textContent=t(split==='test'?'benchmarkTestCaption':'benchmarkCaption');
     for(const entry of TYELeaderboard.rank([...baselines.entries,...(window.TYECommunity?.entries()||[])],split,lastResult)){const m=entry.metrics;
-      const row=document.createElement('tr');cell(row,entry.rank,true);cell(row,entry.local?t(resultKind==='demo'?'demoName':'localName'):entry.baseline);cell(row,percent(m.micro_cer),true);cell(row,Number(m.cer_improvement_pp).toFixed(2)+(language==='en'?' pp':'%p'),true);cell(row,percent(m.harmful_edit_rate),true);if(entry.local)row.className='my-result';if(entry.shared)row.className='shared-result';$('benchmarkRows').append(row);
+      const row=document.createElement('tr');cell(row,entry.rank,true);const nameCell=cell(row,entry.local?t(resultKind==='demo'?'demoName':'localName'):entry.baseline);if(entry.shared){row.dataset.team=entry.team;nameCell.classList.add('registered-name');}cell(row,percent(m.micro_cer),true);cell(row,Number(m.cer_improvement_pp).toFixed(2)+(language==='en'?' pp':'%p'),true);cell(row,percent(m.harmful_edit_rate),true);if(entry.local)row.className='my-result';if(entry.shared)row.className='shared-result';$('benchmarkRows').append(row);
       if(!entry.local)for(const [source,value]of Object.entries(m.sources||{}))rowFor($('sourceRows'),[entry.baseline,source,value.utterances,percent(value.draft_cer),percent(value.cer)]);
     }
   }
